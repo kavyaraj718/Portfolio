@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavyaraj Singh Choudhary</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0b0c0e;
+    --bg2: #141518;
+    --bg3: #1c1d22;
+    --accent: #7fefbd;
+    --accent2: #4fd1ff;
+    --text: #f0ede6;
+    --muted: #888a94;
+    --border: rgba(255,255,255,0.07);
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(11,12,14,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 7rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(127,239,189,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: var(--mono);
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-subtitle {
+    font-family: var(--mono);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    max-width: 580px;
+    color: #9a9da8;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0b0c0e;
+    font-weight: 700;
+  }
+  .btn-primary:hover { background: #a4f4cc; transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 5rem 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .sec-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  .sec-title {
+    font-family: var(--mono);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .sec-line {
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+  }
+  .skill-pill {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .skill-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(127,239,189,0.04);
+  }
+  .skill-pill.highlight {
+    border-color: rgba(127,239,189,0.3);
+    color: var(--accent);
+    background: rgba(127,239,189,0.05);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover { border-color: rgba(127,239,189,0.2); transform: translateY(-3px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    width: 40px; height: 40px;
+    background: rgba(127,239,189,0.08);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 18px;
+  }
+  .project-name {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(79,209,255,0.08);
+    color: var(--accent2);
+    border: 1px solid rgba(79,209,255,0.15);
+  }
+  .project-links { display: flex; gap: 0.75rem; }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ACHIEVEMENTS */
+  .ach-list { display: flex; flex-direction: column; gap: 1rem; }
+  .ach-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 1.25rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s;
+  }
+  .ach-item:hover { border-color: rgba(127,239,189,0.2); }
+  .ach-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    margin-top: 6px; flex-shrink: 0;
+  }
+  .ach-text { font-size: 14px; color: #b0b3bf; line-height: 1.6; }
+  .ach-text strong { color: var(--text); font-weight: 500; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; gap: 1rem; }
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 1.25rem 1.5rem;
+  }
+  .edu-degree {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .edu-school { font-size: 14px; color: var(--muted); margin-bottom: 0.5rem; }
+  .edu-meta { display: flex; gap: 1.5rem; }
+  .edu-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: rgba(127,239,189,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(127,239,189,0.15);
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .contact-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: rgba(127,239,189,0.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+  .contact-label { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+  .contact-val { font-size: 13px; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 2.5rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-text {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">kavyaraj.dev</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-tag">available for opportunities</div>
+  <h1>Kavyaraj<br><span>Singh Choudhary</span></h1>
+  <div class="hero-subtitle">Full-Stack Developer</div>
+  <p class="hero-desc">
+    MERN stack engineer building scalable web apps with clean APIs, real-time workflows, and seamless UX. Currently pursuing B.Tech in CS at LNCT Bhopal with a strong DSA foundation.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="mailto:singhkavyaraj@gmail.com">Get in touch</a>
+    <a class="btn btn-ghost" href="https://github.com/kavyaraj718" target="_blank">View GitHub</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-val">500+</div>
+      <div class="stat-lbl">DSA Problems</div>
+    </div>
+    <div>
+      <div class="stat-val">3</div>
+      <div class="stat-lbl">Live Projects</div>
+    </div>
+    <div>
+      <div class="stat-val">8.47</div>
+      <div class="stat-lbl">CGPA</div>
+    </div>
+    <div>
+      <div class="stat-val">91.2%</div>
+      <div class="stat-lbl">Class XII</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-num">01</span>
+    <h2 class="sec-title">Technical skills</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-pill highlight">React.js</div>
+    <div class="skill-pill highlight">Node.js</div>
+    <div class="skill-pill highlight">Express.js</div>
+    <div class="skill-pill highlight">MongoDB</div>
+    <div class="skill-pill highlight">JavaScript</div>
+    <div class="skill-pill highlight">Java</div>
+    <div class="skill-pill">RESTful APIs</div>
+    <div class="skill-pill">JWT Auth</div>
+    <div class="skill-pill">MySQL</div>
+    <div class="skill-pill">HTML5 / CSS3</div>
+    <div class="skill-pill">Git / GitHub</div>
+    <div class="skill-pill">Postman</div>
+    <div class="skill-pill">DSA</div>
+    <div class="skill-pill">OOP</div>
+    <div class="skill-pill">DBMS</div>
+    <div class="skill-pill">VS Code</div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-header">
+    <span class="sec-num">02</span>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-icon">🚗</div>
+      <div class="project-name">Car Rental Platform</div>
+      <p class="project-desc">Full-stack platform supporting 50+ daily active users with real-time booking, double-booking prevention, JWT auth, and a role-based admin dashboard.</p>
+      <div class="project-tags">
+        <span class="tag">React.js</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Express.js</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://car-rental-fronten.vercel.app" target="_blank">Live</a>
+        <a class="project-link" href="https://github.com/kavyaraj718/CarRental-fullstack" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🤖</div>
+      <div class="project-name">AI Resume Builder</div>
+      <p class="project-desc">AI-powered resume builder using Gemini API. Serves 100+ users with live preview, dynamic forms, AI content suggestions, and PDF export under 2 seconds.</p>
+      <div class="project-tags">
+        <span class="tag">MERN</span>
+        <span class="tag">Gemini API</span>
+        <span class="tag">PDF Export</span>
+        <span class="tag">Auth</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://ai-resume-client-cyan.vercel.app" target="_blank">Live</a>
+        <a class="project-link" href="https://github.com/kavyaraj718/Ai-Resume-Builder" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-icon">🏠</div>
+      <div class="project-name">Property Rental Platform</div>
+      <p class="project-desc">Airbnb-style platform for 100+ users — browse, list, and book properties securely. CRUD listings, image uploads, session management for hosts and guests.</p>
+      <div class="project-tags">
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Auth</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://airbnb-xkul.onrender.com/listings" target="_blank">Live</a>
+        <a class="project-link" href="https://github.com/kavyaraj718/Airbnb" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="sec-header">
+    <span class="sec-num">03</span>
+    <h2 class="sec-title">Achievements</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="ach-list">
+    <div class="ach-item">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Solved <strong>500+ Data Structures & Algorithms</strong> problems across LeetCode and GeeksforGeeks.</div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Mastered problem-solving patterns including <strong>binary search, recursion, hashing,</strong> and <strong>sliding window</strong> techniques.</div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Maintains an <strong>active competitive programming profile</strong> with consistent daily practice.</div>
+    </div>
+    <div class="ach-item">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Scored <strong>91.2% in Class XII (CBSE)</strong> and maintains a <strong>8.47 CGPA</strong> through 4 semesters at LNCT.</div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-header">
+    <span class="sec-num">04</span>
+    <h2 class="sec-title">Education</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+      <div class="edu-school">Lakshmi Narain College of Technology, Bhopal</div>
+      <div class="edu-meta">
+        <span class="edu-badge">2023 – 2027</span>
+        <span class="edu-badge">CGPA 8.47</span>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Class XII — CBSE</div>
+      <div class="edu-school">St. Joseph Convent School, Ratlam, Madhya Pradesh</div>
+      <div class="edu-meta">
+        <span class="edu-badge">2022 – 2023</span>
+        <span class="edu-badge">91.2%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-header">
+    <span class="sec-num">05</span>
+    <h2 class="sec-title">Contact</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:singhkavyaraj@gmail.com">
+      <div class="contact-icon">✉</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-val">singhkavyaraj@gmail.com</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://github.com/kavyaraj718" target="_blank">
+      <div class="contact-icon">◈</div>
+      <div>
+        <div class="contact-label">GitHub</div>
+        <div class="contact-val">kavyaraj718</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://linkedin.com/in/kavyaraj-singh-choudhary-3582b0288/" target="_blank">
+      <div class="contact-icon">in</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-val">Kavyaraj Singh Choudhary</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://leetcode.com/u/kavyaraj718" target="_blank">
+      <div class="contact-icon">⟨⟩</div>
+      <div>
+        <div class="contact-label">LeetCode</div>
+        <div class="contact-val">kavyaraj718</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-text">© 2025 Kavyaraj Singh Choudhary</span>
+  <span class="footer-text">Built with MERN · Bhopal, India</span>
+</footer>
+
+</body>
+</html>
